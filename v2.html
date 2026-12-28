@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDT - pastatų griovimo ir demontavimo darbai</title>
+<meta name="description" content="Atliekame pastatų griovimo, demontavimo, gręžimo – pjovimo, žemės darbus, statybinių medžiagų perdirbimą ir skaldos pardavimus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Sistema
+   Spalvos: šalti neutralūs tonai + vienas akcentas (BDT mėlyna).
+   Forma: rėmai ir kortelės 22px, smulkūs elementai 12px, mygtukai ir kalbų žymos - pilna kapsulė.
+   Sluoksniai: antraštė 60, projektų nuotrauka 40, turinys 1, poraštė 0. */
+:root{
+  --ink:#0E1419;--ink-2:#1A222B;--bg:#F3F5F7;--card:#FFFFFF;--tint:#E6EAEE;
+  --blue:#0085DC;--blue-d:#0068B3;--blue-l:#7CC6F7;
+  --muted:#56616C;--line:rgba(14,20,25,.14);--lw:rgba(255,255,255,.22);
+  --pad:clamp(20px,4.4vw,64px);--r:22px;--r-s:12px;--e:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{padding-inline:var(--pad)}
+.frame{margin-inline:6px;border-radius:var(--r)}
+.h2{font-size:clamp(34px,4.6vw,68px)}
+.lbl{display:block;font-size:14px;color:var(--muted)}
+
+/* Mygtukas (Salient „text reveal button“) */
+.btn{display:inline-flex;align-items:center;gap:14px;padding:6px 6px 6px 22px;border:0;border-radius:999px;background:var(--blue-d);color:#fff;font-weight:600;font-size:15px;cursor:pointer;transition:transform .2s var(--e)}
+.btn:active{transform:scale(.98)}
+.btn .t{display:block;height:1.3em;line-height:1.3;overflow:hidden;white-space:nowrap}
+.btn .t i,.btn .t::after{display:block;font-style:normal;transition:transform .5s var(--e)}
+.btn .t::after{content:attr(data-t)}
+.btn:hover .t i,.btn:hover .t::after{transform:translateY(-100%)}
+.btn .a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--blue-d)}
+.btn .a svg{width:16px;height:16px;transition:transform .5s var(--e)}
+.btn:hover .a svg{transform:rotate(-45deg)}
+.btn--ink{background:var(--ink)}.btn--ink .a{color:var(--ink)}
+.btn--light{background:#fff;color:var(--ink)}.btn--light .a{background:var(--ink);color:#fff}
+.ul{position:relative;font-weight:600}
+.ul::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform-origin:left}
+.ul:hover::after{animation:ul .7s var(--e)}
+@keyframes ul{0%{transform:scaleX(1);transform-origin:right}45%{transform:scaleX(0);transform-origin:right}46%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+
+/* Antraštė su viršutine juosta */
+#sentinel{position:absolute;top:0;left:0;width:1px;height:28px;pointer-events:none}
+.hdr{position:fixed;inset:0 0 auto;z-index:60;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.top{height:38px;overflow:hidden;font-size:13.5px;transition:height .35s var(--e)}
+.top>div{display:flex;align-items:center;justify-content:space-between;gap:20px;height:38px;margin-inline:calc(var(--pad) + 6px);border-bottom:1px solid var(--lw)}
+.top__r{display:flex;align-items:center;gap:24px}
+.lang{display:flex;gap:2px;font-size:12.5px;font-weight:600}
+.lang a{padding:3px 9px;border-radius:999px;opacity:.75}
+.lang a.on{opacity:1;background:rgba(255,255,255,.18)}
+.hdr__in{display:flex;align-items:center;gap:30px;height:72px;padding-inline:calc(var(--pad) + 6px)}
+.logo svg{width:68px;height:40px;transition:color .3s}
+.nav{margin-left:auto;display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav>a{position:relative;padding:6px 0}
+.nav>a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e)}
+.nav>a:hover::after{transform:scaleX(1)}
+.nav .lang{display:none}
+.burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative;color:inherit}
+.burger span{position:absolute;left:9px;right:9px;height:2px;background:currentColor;transition:.35s var(--e)}
+.burger span:first-child{top:17px}.burger span:last-child{top:26px}
+.menu-open .burger span:first-child{top:21px;transform:rotate(45deg)}
+.menu-open .burger span:last-child{top:21px;transform:rotate(-45deg)}
+.hdr.scrolled,.hdr.menu-open{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hdr.scrolled .top,.hdr.menu-open .top{height:0}
+.hdr.scrolled .logo svg,.hdr.menu-open .logo svg{color:var(--blue)}
+
+/* Hero */
+.hero{position:relative;margin:6px;min-height:calc(100vh - 12px);min-height:max(620px,calc(100dvh - 12px));display:flex;flex-direction:column;justify-content:flex-end;padding:130px var(--pad) clamp(8px,1.2vw,18px);border-radius:var(--r);color:#fff;background:var(--ink);overflow:hidden;isolation:isolate}
+.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,20,25,.62) 0,rgba(14,20,25,.1) 30%,rgba(14,20,25,.35) 55%,rgba(14,20,25,.9) 100%)}
+.hero h1{font-size:100px;line-height:1.02;letter-spacing:-.045em;white-space:nowrap;text-wrap:nowrap;padding-bottom:.08em}
+.fit{display:inline-block}
+/* antraštės raidės slenkant po truputį byra žemyn; --p (0-1) nustato JS */
+.ch{display:inline-block;--q:clamp(0,calc((var(--p,0) - var(--o,0))/(1 - var(--o,0))),1);transform:translate(calc(var(--q)*var(--dx,0em)),calc(var(--q)*var(--dy,1em))) rotate(calc(var(--q)*var(--r,0deg)));will-change:transform}
+.hero__row{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(6px,1vw,14px);padding-bottom:clamp(18px,2vw,28px);border-bottom:1px solid var(--lw)}
+.hero__row p{max-width:46ch;font-size:clamp(17px,1.45vw,20px);line-height:1.45}
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+
+/* Apie mus */
+.intro{padding-block:clamp(72px,10vw,150px) clamp(48px,6vw,88px)}
+.say{margin-top:20px;font-size:clamp(27px,3.9vw,60px);font-weight:500;line-height:1.12;letter-spacing:-.03em;max-width:23em}
+.say .ii{display:inline-block;width:1.7em;height:.82em;border-radius:999px;object-fit:cover;vertical-align:-.06em;margin:0 .04em}
+.js .say .w{opacity:.16;transition:opacity .7s var(--e);transition-delay:calc(var(--i)*30ms)}
+.js .say.in .w{opacity:1}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,7vw,120px);margin-top:clamp(48px,7vw,104px);align-items:start}
+.about p{max-width:46ch;margin-bottom:28px}
+.vals li{padding:20px 0;border-top:1px solid var(--line);font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.grow{height:min(78vh,720px);overflow:hidden;background:var(--ink)}
+.grow img{width:100%;height:100%;object-fit:cover}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .grow{transform-origin:50% 0;animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  @keyframes grow{from{transform:scale(.62)}to{transform:scale(1)}}
+}}
+
+/* Apie mus: trys versijos pasirinkimui (demo). Rodoma ta, kurią nurodo body[data-apie]. */
+#apie [data-v]{display:none}
+body[data-apie="0"] #apie [data-v~="0"],body[data-apie="1"] #apie [data-v~="1"],body[data-apie="2"] #apie [data-v~="2"],body[data-apie="3"] #apie [data-v~="3"]{display:block}
+.ab{padding-block:clamp(72px,10vw,150px) clamp(56px,7vw,104px)}
+.ab .lbl{margin-bottom:18px}
+.ab h2{font-size:clamp(32px,4.2vw,62px);max-width:17em}
+.ab .btn{margin-top:30px}
+.ab1__txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:clamp(28px,4vw,52px)}
+.ab1__txt p{max-width:52ch;font-size:clamp(17px,1.35vw,19px);line-height:1.55}
+.miles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(48px,7vw,96px)}
+.miles li{padding-top:20px;border-top:1px solid var(--line)}
+.miles b{display:block;font-size:clamp(34px,4.2vw,62px);font-weight:500;line-height:1;letter-spacing:-.04em}
+.miles span{display:block;max-width:26ch;margin-top:12px;font-size:15px;line-height:1.45;color:var(--muted)}
+.ab2__g{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,6vw,104px)}
+.casc{position:relative;padding:0 14% 12% 0}
+.casc img{width:100%;aspect-ratio:4/4.5;object-fit:cover;border-radius:var(--r)}
+.casc img+img{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:1;border:6px solid var(--bg)}
+.ab2 p,.ab3 p.lead{max-width:50ch;margin-top:20px;font-size:clamp(17px,1.35vw,19px);line-height:1.55}
+.fleet{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+.fleet b{display:block;font-size:clamp(34px,3.4vw,50px);font-weight:500;line-height:1;letter-spacing:-.04em}
+.fleet span{display:block;max-width:24ch;margin-top:8px;font-size:15px;line-height:1.4;color:var(--muted)}
+.ab3__g{display:grid;grid-template-columns:.9fr 1fr;align-items:start;gap:clamp(32px,6vw,104px)}
+.ab3__media{position:sticky;top:96px;aspect-ratio:4/4.6;border-radius:var(--r);overflow:hidden;background:var(--tint)}
+.ab3__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.ab3__media img.on{opacity:1}
+.tog{margin-top:34px;border-bottom:1px solid var(--line)}
+.tog__i{border-top:1px solid var(--line)}
+.tog__b{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:20px 0;border:0;background:none;text-align:left;font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.02em;cursor:pointer}
+.tog__b::after{content:"+";flex:none;font-size:28px;font-weight:400;line-height:1;transition:transform .4s var(--e)}
+.tog__i.open .tog__b::after{transform:rotate(45deg)}
+.tog__p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}
+.tog__i.open .tog__p{grid-template-rows:1fr}
+.tog__p>div{overflow:hidden}
+.tog__p p,.tog__p ul{max-width:56ch;padding-bottom:22px;font-size:16px;line-height:1.55;color:var(--muted)}
+.tog__p li+li{margin-top:6px}
+.pick{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:2px;padding:5px 5px 5px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px;white-space:nowrap;box-shadow:0 12px 30px -12px rgba(14,20,25,.6)}
+.pick span{margin-right:8px;opacity:.8}
+.pick button{padding:7px 13px;border:0;border-radius:999px;background:none;color:#fff;font-weight:600;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:var(--ink)}
+
+/* Paslaugos - išsiskleidžiančios juostos */
+.svc{padding-top:clamp(64px,9vw,128px)}
+.svc h2{margin-bottom:clamp(28px,4vw,52px)}
+.acc{display:flex;gap:6px;height:min(72vh,640px);min-height:460px}
+.acc__i{position:relative;flex:1 1 0;min-width:0;overflow:hidden;isolation:isolate;border-radius:var(--r);background:var(--tint);cursor:pointer;transition:flex-grow .8s var(--e),height .7s var(--e),color .4s,background .3s}
+.acc{counter-reset:s}.acc__i{counter-increment:s}
+.acc__i:nth-child(1){background:var(--blue)}.acc__i:nth-child(2){background:#FFB400}.acc__i:nth-child(3){background:#D8DDE2}.acc__i:nth-child(4){background:var(--ink);color:#fff}.acc__i:nth-child(5){background:#A9D9FF}.acc__i:nth-child(6){background:#144B82;color:#fff}
+.acc__i:not(.is-on):hover{filter:brightness(.95)}
+.acc__i.is-on{flex-grow:7;cursor:default;color:#fff;background:var(--ink)}
+.acc__i>img{position:absolute;top:0;left:50%;width:max(100%,58vw);max-width:none;height:100%;object-fit:cover;transform:translateX(-50%) scale(1.06);opacity:0;z-index:-2;transition:opacity .6s,transform 1.2s var(--e)}
+.acc__i.is-on>img{opacity:1;transform:translateX(-50%)}
+.acc__i::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,20,25,.3),rgba(14,20,25,.05) 36%,rgba(14,20,25,.9));opacity:0;transition:opacity .6s}
+.acc__i.is-on::after{opacity:1}
+.acc__b{position:absolute;inset:0;width:100%;border:0;border-radius:inherit;background:none;color:inherit;cursor:inherit;text-align:left}
+.acc__b:focus-visible{outline-offset:-6px}
+.acc__n{position:absolute;left:22px;top:20px;font-size:clamp(34px,3.6vw,56px);font-weight:500;line-height:1;letter-spacing:-.04em}
+.acc__n::before{content:"0" counter(s)}
+.acc__v{position:absolute;left:26px;bottom:26px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(18px,1.5vw,22px);font-weight:500;line-height:1.15;letter-spacing:-.015em;white-space:nowrap;transition:opacity .3s}
+.acc__i.is-on .acc__v{opacity:0}
+.acc__c{position:absolute;z-index:1;left:clamp(20px,2.4vw,36px);bottom:clamp(20px,2.4vw,36px);width:min(460px,calc(100vw - 72px));opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .5s var(--e)}
+.acc__i.is-on .acc__c{opacity:1;transform:none;pointer-events:auto;transition-delay:.35s}
+.acc__c h3{font-size:clamp(28px,3.2vw,48px)}
+.acc__c p{margin:14px 0 20px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.9)}
+
+/* Skaičiai */
+.nums{position:relative;margin-top:clamp(64px,9vw,128px);padding:clamp(56px,8vw,112px) var(--pad);background:var(--ink);color:#fff;isolation:isolate;overflow:hidden}
+.nums__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:-1;filter:grayscale(1)}
+.nums h2{max-width:15em}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(200px,auto);gap:6px;margin-top:clamp(40px,6vw,80px)}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2vw,28px);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.tile b{display:block;font-size:clamp(44px,5.6vw,88px);font-weight:500;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.tile b i{display:inline-block;vertical-align:top;margin:.26em 0 0 .1em;font-style:normal;font-size:.4em;letter-spacing:-.01em;color:var(--blue-l)}
+.tile p{margin-top:12px;font-size:15px;line-height:1.4;opacity:.86}
+.t-a{grid-column:span 5;grid-row:span 2}.t-a b{font-size:clamp(96px,15vw,230px)}
+.t-b,.t-e{grid-column:span 4}
+.t-c,.t-d{grid-column:span 3;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.t-c{background:var(--card);color:var(--ink)}.t-c b i{color:var(--blue-d)}
+.t-d{background:var(--blue-d)}.t-d b i{color:#fff}
+@media (prefers-reduced-transparency:reduce){.tile{background:var(--ink-2);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.dg{position:relative;display:inline-block;overflow:hidden;vertical-align:top;line-height:1}
+.dg .sz{visibility:hidden}
+.dg .st{position:absolute;left:-.3em;right:-.3em;top:0;text-align:center;line-height:1;transition:transform 1.8s cubic-bezier(.16,.84,.3,1);transition-delay:calc(var(--i)*90ms)}
+.in .dg .st{transform:translateY(calc(var(--n)*-1em))}
+.gap{display:inline-block;width:.16em}
+
+/* Projektai - sąrašas su nuotrauka prie žymeklio (Salient „content trail“) */
+.proj{padding-block:clamp(72px,10vw,150px)}
+.proj h2{margin-bottom:clamp(28px,4vw,52px)}
+.plist{margin-bottom:36px}
+.prow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:24px 0;border-top:1px solid var(--line);transition:opacity .3s,padding .45s var(--e),color .3s}
+.prow__t{font-size:clamp(21px,2.5vw,38px);font-weight:500;line-height:1.12;letter-spacing:-.025em}
+.prow__m{font-size:14px;color:var(--muted);white-space:nowrap}
+.prow__th{display:none;width:76px;height:76px;border-radius:var(--r-s);object-fit:cover}
+@media (hover:hover){.plist:hover .prow{opacity:.34}.plist .prow:hover{opacity:1;padding-left:20px;color:var(--blue-d)}}
+.trail{position:fixed;left:0;top:0;width:360px;height:250px;z-index:40;border-radius:var(--r);overflow:hidden;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform;background:var(--ink)}
+.trail.on{opacity:1}
+.trail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.trail img.on{opacity:1}
+
+/* Produkcija ir kainos */
+.kain{padding-bottom:clamp(72px,10vw,150px)}
+.kain__h{max-width:62ch;margin-bottom:clamp(28px,4vw,52px)}
+.kain__h h2{margin-top:14px}
+.kain__h p{margin-top:16px;color:var(--muted)}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kcard{display:flex;flex-direction:column;padding:clamp(22px,2.4vw,34px);border-radius:var(--r);background:var(--card)}
+.kcard--ink{background:var(--ink);color:#fff;--muted:rgba(255,255,255,.7);--line:rgba(255,255,255,.2)}
+.kcard h3{font-size:26px}
+.kcard>span{margin-top:6px;font-size:14px;color:var(--muted)}
+.from{margin:26px 0 22px;font-size:clamp(44px,4.6vw,68px);font-weight:500;line-height:1;letter-spacing:-.04em}
+.from small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.kcard ul{display:grid;gap:14px;margin-bottom:30px;padding-top:22px;border-top:1px solid var(--line)}
+.kcard li{display:flex;justify-content:space-between;gap:16px;font-size:15px;line-height:1.35}
+.kcard li span:last-child{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kcard li small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.kcard .btn{align-self:flex-start;margin-top:auto}
+.kcard--ink .btn{background:#fff;color:var(--ink)}.kcard--ink .btn .a{background:var(--ink);color:#fff}
+.yard{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:clamp(36px,5vw,64px);padding-top:28px;border-top:1px solid var(--line)}
+.yard h3{font-size:clamp(21px,2.1vw,28px);margin-bottom:8px}
+.yard p{font-size:15px;color:var(--muted);max-width:40ch}
+.yard a{color:var(--ink)}
+
+/* Klientai - vienintelė bėganti juosta puslapyje */
+.cl{padding-bottom:clamp(64px,9vw,128px);background:var(--bg);isolation:isolate}
+.cl h2{margin-bottom:26px;font-size:clamp(22px,2.2vw,30px)}
+.mq{overflow:hidden;white-space:nowrap;mix-blend-mode:multiply}
+.mq+.mq{margin-top:6px}
+.mq__in{display:inline-flex;animation:mq 64s linear infinite}
+.mq:hover .mq__in{animation-play-state:paused}
+.mq--rev .mq__in{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq li{flex:none;width:clamp(180px,19vw,270px);height:clamp(104px,10.5vw,150px);margin-right:clamp(8px,1.6vw,26px)}
+.mq img{width:100%;height:100%;object-fit:contain;filter:brightness(1.06) contrast(1.08)}
+
+/* Kontaktai */
+.cta{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(32px,5vw,80px);padding:clamp(40px,5vw,72px) var(--pad);background:var(--blue-d);color:#fff}
+.cta h2{font-size:clamp(34px,4.4vw,64px);line-height:1.02;margin-bottom:clamp(20px,2.6vw,36px)}
+.big{display:block;width:fit-content;font-size:clamp(22px,2.2vw,32px);font-weight:500;line-height:1.3;letter-spacing:-.025em}
+.cta address{font-style:normal;margin-top:16px;font-size:15px;color:rgba(255,255,255,.9)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;align-content:start}
+.form label{display:grid;gap:2px;font-size:13px;font-weight:600}
+.form .full{grid-column:1/-1}
+.form input:not([type=checkbox]),.form select,.form textarea{width:100%;padding:7px 0;border:0;border-bottom:1px solid rgba(255,255,255,.65);border-radius:0;background:none;font-size:16px;font-weight:400;line-height:1.4;color:#fff;transition:border-color .2s,box-shadow .2s}
+.form ::placeholder{color:rgba(255,255,255,.8)}
+.form option{color:var(--ink)}
+.form textarea{min-height:38px;max-height:150px;resize:vertical;field-sizing:content}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:#fff;box-shadow:0 1px 0 #fff}
+.form .ok{display:flex;gap:10px;align-self:center;font-size:12.5px;font-weight:400;line-height:1.45}
+.form .ok input{flex:none;width:16px;height:16px;margin-top:3px;accent-color:#fff}
+.form .ok a{text-decoration:underline}
+.form .btn{justify-self:end;align-self:center}
+#msg{font-size:14px}
+#msg:empty{display:none}
+
+/* Poraštė (Salient „footer reveal“) */
+main{position:relative;z-index:1;background:var(--bg);padding-bottom:1px}
+.ftr{margin-block:6px;padding-top:clamp(36px,4vw,56px);background:var(--ink);color:rgba(255,255,255,.74);font-size:15px;overflow:hidden}
+.ftr.reveal{position:sticky;bottom:6px;z-index:0}
+.ftr a{transition:color .2s}
+.ftr a:hover{color:#fff}
+.ftr__top{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);padding-inline:var(--pad)}
+.ftr__logo{width:96px;height:57px;color:var(--blue)}
+.ftr__say{margin-top:24px;font-size:clamp(34px,4.6vw,68px);font-weight:500;line-height:1.02;letter-spacing:-.04em;color:#fff}
+.ftr__nav{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-content:start}
+.ftr h4{margin-bottom:12px;font-size:13.5px;font-weight:400;color:rgba(255,255,255,.6)}
+.ftr__nav li+li{margin-top:6px}
+.ftr__menu a{font-size:clamp(17px,1.4vw,20px);font-weight:500;letter-spacing:-.015em;line-height:1.25;color:#fff}
+.plate{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(28px,3.4vw,48px) var(--pad) 0;border-top:1px solid var(--lw)}
+.plate>div{padding:18px 24px 20px;border-left:1px solid var(--lw)}
+.plate>div:first-child{padding-left:0;border-left:0}
+.plate span{display:block;margin-bottom:6px;font-size:13.5px;color:rgba(255,255,255,.6)}
+.plate p,.plate a{font-size:clamp(16px,1.35vw,19px);font-weight:500;line-height:1.35;color:#fff}
+.plate small{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.68)}
+.ftr__b{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:16px var(--pad) 18px;border-top:1px solid var(--lw);font-size:13.5px}
+.ftr__b .sp{margin-left:auto}
+.totop{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#fff}
+.totop svg{width:15px;height:15px;transform:rotate(-90deg)}
+
+/* Pasirodymas */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero h1,.js .hero__row{animation:rise 1.1s var(--e) backwards}
+.js .hero__row{animation-delay:.1s}
+@keyframes rise{from{transform:translateY(40px)}}
+
+@media (max-width:1000px){
+  .top{display:none}
+  .burger{display:block}
+  .hdr .btn{margin-left:auto}
+  .nav{position:fixed;inset:72px 0 0;height:calc(100dvh - 72px);margin:0;flex-direction:column;gap:0;padding:8px calc(var(--pad) + 6px) 40px;background:#fff;color:var(--ink);overflow:auto;transform:translateX(100%);visibility:hidden;transition:transform .45s var(--e),visibility .45s}
+  .menu-open .nav{transform:none;visibility:visible}
+  .nav>a{padding:16px 0;font-size:24px;letter-spacing:-.02em;border-bottom:1px solid var(--line)}
+  .nav>a::after{display:none}
+  .nav .lang{display:flex;margin-top:24px}
+  .nav .lang a.on{background:var(--tint)}
+  .hero__row{flex-direction:column;align-items:flex-start}
+  .about,.cta,.ftr__top,.ab1__txt,.ab2__g,.ab3__g{grid-template-columns:1fr}
+  .miles{grid-template-columns:1fr 1fr}
+  .ab3__media{position:relative;top:0;aspect-ratio:16/11}
+  .kgrid{grid-template-columns:1fr}
+  .yard{grid-template-columns:1fr 1fr}.yard>div:last-child{grid-column:1/-1}
+  .plate{grid-template-columns:1fr 1fr}
+  .plate>div:nth-child(3){padding-left:0;border-left:0}
+  .plate>div:nth-child(n+3){border-top:1px solid var(--lw)}
+}
+@media (max-width:900px){
+  .acc{flex-direction:column;height:auto;min-height:0}
+  .acc__i{flex:none;height:72px}
+  .acc__i.is-on{height:440px}
+  .acc__i>img{left:0;width:100%;transform:scale(1.06)}.acc__i.is-on>img{transform:none}
+  .acc__n{top:19px;font-size:34px}
+  .acc__v{writing-mode:horizontal-tb;transform:none;left:86px;right:16px;top:0;bottom:auto;height:72px;display:flex;align-items:center;font-size:18px;white-space:normal}
+  .prow__th{display:block}.trail{display:none}
+  .prow{grid-template-columns:76px 1fr;gap:4px 16px;padding:18px 0}
+  .prow__th{grid-row:span 2}
+  .prow__t{align-self:end}
+  .prow__m{grid-column:2;align-self:start;white-space:normal}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .t-a,.t-b,.t-e{grid-column:span 2;grid-row:auto}.t-c,.t-d{grid-column:span 1}
+  .tile{min-height:160px}
+  .tile b{font-size:clamp(44px,13vw,84px)}.t-a b{font-size:clamp(96px,34vw,170px)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hdr .btn{display:none}.burger{margin-left:auto}
+  .hero{padding-top:110px}
+  .l2{display:block}
+  .hero__cta .btn{flex:1 1 100%;justify-content:space-between}
+  .grow{height:56vh}
+  .yard{grid-template-columns:1fr;gap:26px}
+  .form{grid-template-columns:1fr}
+  .form .btn{justify-self:start}
+  .ftr__nav{grid-template-columns:1fr;gap:28px}
+  .plate{grid-template-columns:1fr}
+  .plate>div{padding-left:0;border-left:0}
+  .plate>div+div{border-top:1px solid var(--lw)}
+  .ftr__b .sp{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .rv,.js .say .w{opacity:1;transform:none}
+}
+</style>
+</head>
+<body id="top">
+<script>document.body.dataset.apie=(/^[0-3]$/.exec(new URLSearchParams(location.search).get('apie')||'')||['1'])[0]</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 401.86 236.36"><g fill="currentColor"><path d="M132.48,182.25a64.32,64.32,0,1,1,0-128.63h36.09L115,0,0,115,120.91,235.86l53.62-53.61Z"/><path d="M181.64,167.47H132.73V68.39h48.91c15.35,0,27.87,11.83,27.87,26.49A26.36,26.36,0,0,1,203,111.82c7.26,5.91,11.95,14.51,11.95,24.06,0,17.47-14.93,31.59-33.27,31.59m-.71-80.79H151.78v18h29.29a9.23,9.23,0,0,0,9.24-9.14c0-5-4.12-8.87-9.38-8.87m0,34.68H151.78v28.1h29.43c8,0,14.65-6.19,14.65-13.85a14.75,14.75,0,0,0-14.93-14.25"/><path d="M273.76,167.47H231.25V68.39H273.9a37.62,37.62,0,0,1,37.68,37.53v24a37.74,37.74,0,0,1-37.82,37.53m18.77-61.4A18.57,18.57,0,0,0,273.9,87.59H250.29v60.69H273.9a18.63,18.63,0,0,0,18.63-18.34Z"/><polygon points="372 87.59 372 167.47 352.53 167.47 352.53 87.59 322.96 87.59 322.96 68.39 401.86 68.39 401.86 87.59 372 87.59"/><polygon points="196.8 183.62 144.06 236.36 217.65 236.36 270.39 183.62 196.8 183.62"/></g></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="sentinel"></div>
+
+<header class="hdr" id="hdr">
+  <div class="top"><div>
+    <span>Šv. Stepono g. 39, LT-01312 Vilnius</span>
+    <div class="top__r">
+      <a href="tel:+37061444888">+370 614 44888</a>
+      <a href="mailto:info@bdt.lt">info@bdt.lt</a>
+      <div class="lang" aria-label="Kalba"><a class="on" href="#">LT</a><a href="#">EN</a><a href="#">RU</a></div>
+    </div>
+  </div></div>
+  <div class="hdr__in">
+    <a class="logo" href="#top" aria-label="BDT, į pradžią"><svg><use href="#logo"/></svg></a>
+    <nav class="nav" id="nav" aria-label="Pagrindinis meniu">
+      <a href="#apie">Apie mus</a>
+      <a href="#paslaugos">Paslaugos</a>
+      <a href="#projektai">Projektai</a>
+      <a href="#kainos">BDT gamyba / Kainos</a>
+      <a href="#aikstele">Aikštelė</a>
+      <a href="#kontaktai">Kontaktai</a>
+      <div class="lang" aria-label="Kalba"><a class="on" href="#">LT</a><a href="#">EN</a><a href="#">RU</a></div>
+    </nav>
+    <a class="btn" href="#kontaktai"><span class="t" data-t="Gauti pasiūlymą"><i>Gauti pasiūlymą</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+    <button class="burger" id="burger" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img class="hero__bg" src="https://bdt.lt/wp-content/uploads/2021/07/2-scaled.jpeg" alt="" fetchpriority="high">
+  <div class="hero__row">
+    <p>Griovimo, demontavimo, žemės, gręžimo ir pjovimo, kelių bei aikštelių tiesimo darbai. 20 metų patirtis įgyvendinant sudėtingiausius projektus.</p>
+    <div class="hero__cta">
+      <a class="btn btn--light" href="#kontaktai"><span class="t" data-t="Gauti pasiūlymą"><i>Gauti pasiūlymą</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+      <a class="ul" href="#projektai">Projektai</a>
+    </div>
+  </div>
+  <h1 id="h1" aria-label="Drąsa imtis iššūkių"><span class="fit" aria-hidden="true">Drąsa imtis <span class="l2">iššūkių</span></span></h1>
+</section>
+
+<div id="apie">
+<section class="intro wrap" data-v="0">
+  <span class="lbl">(Apie mus)</span>
+  <p class="say" id="say">„Vilniaus BDT“ <img class="ii" src="https://bdt.lt/wp-content/uploads/2021/07/1-700x394.jpeg" alt=""> – griovimo darbų lyderis Lietuvoje, <img class="ii" src="https://bdt.lt/wp-content/uploads/2022/08/1-700x525.jpeg" alt=""> besiremiantis 20 metų darbo patirtimi, <img class="ii" src="https://bdt.lt/wp-content/uploads/2021/12/1-700x467.jpg" alt=""> galintis pasiūlyti kaštų ir procesų optimalų valdymą bei lankstų bendradarbiavimą.</p>
+  <div class="about">
+    <div class="rv">
+      <p>Įmonė teikia kompleksines paslaugas, kurios apima: pastatų griovimo ir demontavimo, gręžimo – pjovimo deimantiniu grąžtu bei lynu, žemės darbus, kelių ir geležinkelio kelio tiesimo, inžinerinių komunikacijų įrengimo bei statybinių medžiagų perdirbimo darbus.</p>
+      <a class="btn btn--ink" href="#"><span class="t" data-t="Plačiau apie mus"><i>Plačiau apie mus</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+    </div>
+    <ul class="vals rv" style="--d:.1s">
+      <li>20 metų darbo patirtis</li>
+      <li>Optimalus kaštų ir procesų valdymas</li>
+      <li>Lankstus bendradarbiavimas</li>
+    </ul>
+  </div>
+</section>
+<!-- 1 versija: istorija ir gairės -->
+<section class="ab ab1 wrap" data-v="1">
+  <span class="lbl">(Apie mus)</span>
+  <h2 class="rv">Griovimo darbų lyderis Lietuvoje</h2>
+  <div class="ab1__txt">
+    <p class="rv">„Vilniaus BDT“ buvo įkurta 2001 m. Įmonės istorija prasidėjo nuo 2 žmonių, o šiandien komandoje yra daugiau nei 60 darbuotojų. Pirmąjį dešimtmetį įmonė sustiprino savo lyderio poziciją griovimo ir demontavimo darbų srityje.</p>
+    <div class="rv" style="--d:.08s">
+      <p>20 metų darbų patirtis statybų sektoriuje, kvalifikuoti darbuotojai ir aiški įmonės strategija padėjo kokybiškai augti ir kitose srityse: žemės darbų, kelių tiesimo, gręžimo ir pjovimo bei statybinių medžiagų perdirbimo.</p>
+      <a class="btn btn--ink" href="#"><span class="t" data-t="Plačiau apie mus"><i>Plačiau apie mus</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+    </div>
+  </div>
+  <ul class="miles">
+    <li class="rv"><b>2001</b><span>Įkurta „Vilniaus BDT“. Įmonės istorija prasidėjo nuo 2 žmonių.</span></li>
+    <li class="rv" style="--d:.06s"><b>2005</b><span>Įmonė pradeda dalyvauti Europos griovimo įmonių federacijos veikloje.</span></li>
+    <li class="rv" style="--d:.12s"><b>2020</b><span>Įsigyta 13 vnt. sunkiosios technikos.</span></li>
+    <li class="rv" style="--d:.18s"><b>Šiandien</b><span>Daugiau nei 60 darbuotojų ir kompleksinės paslaugos.</span></li>
+  </ul>
+</section>
+<figure class="grow frame" data-v="0 1"><img src="https://bdt.lt/wp-content/uploads/2021/07/pvz.jpg" alt="BDT technika griovimo objekte" loading="lazy"></figure>
+
+<!-- 2 versija: nuotraukos ir technika -->
+<section class="ab ab2 wrap" data-v="2">
+  <div class="ab2__g">
+    <div class="casc rv">
+      <img src="https://bdt.lt/wp-content/uploads/2021/07/Klaipedos_Smeltes_mokyklos_griovimas-1.jpg" alt="Pastato griovimo darbai" loading="lazy">
+      <img src="https://bdt.lt/wp-content/uploads/2021/07/moderni_technika-5.jpg" alt="Pultu valdomas griovimo robotas" loading="lazy">
+    </div>
+    <div class="rv" style="--d:.08s">
+      <span class="lbl">(Apie mus)</span>
+      <h2>Apie 90 % darbų atliekame savo resursais</h2>
+      <p>Investuojame ne tik į nuolatinį darbuotojų kvalifikacijos kėlimą, bet ir į moderniausią techniką. Vien 2020 m. įsigyta 13 vnt. sunkiosios technikos.</p>
+      <ul class="fleet">
+        <li><b>14</b><span>griovimo ir kasimo ekskavatorių (20-45 t)</span></li>
+        <li><b>26</b><span>deimantinio gręžimo ir pjovimo įrenginiai</span></li>
+        <li><b>9</b><span>žemės lyginimo ir tankinimo technikos vienetai</span></li>
+        <li><b>6</b><span>statybinių medžiagų perdirbimo ir sijojimo įrenginiai</span></li>
+      </ul>
+      <a class="btn btn--ink" href="#"><span class="t" data-t="Plačiau apie mus"><i>Plačiau apie mus</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 versija: nuotrauka ir išskleidžiamos temos (Salient „toggle panels“) -->
+<section class="ab ab3 wrap" data-v="3">
+  <div class="ab3__g">
+    <div class="ab3__media rv">
+      <img class="on" src="https://bdt.lt/wp-content/uploads/2021/07/Klaipedos_Smeltes_mokyklos_griovimas-1.jpg" alt="Pastato griovimo darbai" loading="lazy">
+      <img src="https://bdt.lt/wp-content/uploads/2021/07/moderni_technika-5.jpg" alt="Pultu valdomas griovimo robotas" loading="lazy">
+      <img src="https://bdt.lt/wp-content/uploads/2021/07/moderni_technika-4.jpg" alt="Ekskavatorius griovimo objekte" loading="lazy">
+    </div>
+    <div class="rv" style="--d:.08s">
+      <span class="lbl">(Apie mus)</span>
+      <h2>Griovimo darbų lyderis Lietuvoje</h2>
+      <p class="lead">„Vilniaus BDT“ remiasi 20 metų darbo patirtimi ir siūlo optimalų kaštų bei procesų valdymą ir lankstų bendradarbiavimą.</p>
+      <div class="tog">
+        <div class="tog__i open">
+          <button class="tog__b" type="button" aria-expanded="true">Istorija</button>
+          <div class="tog__p"><div><p>„Vilniaus BDT“ buvo įkurta 2001 m. Įmonės istorija prasidėjo nuo 2 žmonių, o šiandien komandoje yra daugiau nei 60 darbuotojų.</p></div></div>
+        </div>
+        <div class="tog__i">
+          <button class="tog__b" type="button" aria-expanded="false">Moderniausia technika</button>
+          <div class="tog__p"><div><p>Apie 90 % visų darbų įmonė atlieka savo resursais: 14 griovimo ir kasimo ekskavatorių, 26 deimantinio gręžimo ir pjovimo įrenginiai, pultu valdomas robotas „Brokk 180“.</p></div></div>
+        </div>
+        <div class="tog__i">
+          <button class="tog__b" type="button" aria-expanded="false">Kokybė ir sertifikatai</button>
+          <div class="tog__p"><div><ul>
+            <li>LST EN ISO 9001:2015, LST EN ISO 14001:2015, LST ISO 45001:2018</li>
+            <li>Kvalifikacijos atestatas Nr. 4278 (ypatingo statinio statybos rangovas)</li>
+            <li>Pavojingų atliekų tvarkymo licencija Nr. 001073</li>
+            <li>Nuo 2005 m. dalyvaujame Europos griovimo įmonių federacijos veikloje</li>
+          </ul></div></div>
+        </div>
+      </div>
+      <a class="btn btn--ink" href="#"><span class="t" data-t="Plačiau apie mus"><i>Plačiau apie mus</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="svc" id="paslaugos">
+  <h2 class="h2 wrap rv">Paslaugos</h2>
+  <div class="acc frame" id="acc">
+    <article class="acc__i is-on">
+      <img src="https://bdt.lt/wp-content/uploads/2021/06/Griovimo_demontavimo_darbai-1.jpg" alt="" loading="lazy">
+      <button class="acc__b" type="button" aria-expanded="true"><span class="acc__n" aria-hidden="true"></span><span class="acc__v">Griovimo ir demontavimo darbai</span></button>
+      <div class="acc__c"><h3>Griovimo ir demontavimo darbai</h3><p>Pastatų, tiltų, viadukų, kaminų ir pramoninių konstrukcijų griovimas bei demontavimas.</p><a class="ul" href="#">Plačiau</a></div>
+    </article>
+    <article class="acc__i">
+      <img src="https://bdt.lt/wp-content/uploads/2021/06/Zemes-darbai_.jpg" alt="" loading="lazy">
+      <button class="acc__b" type="button" aria-expanded="false"><span class="acc__n" aria-hidden="true"></span><span class="acc__v">Žemės darbai</span></button>
+      <div class="acc__c"><h3>Žemės darbai</h3><p>Sklypų paruošimas statyboms, grunto kasimas ir teritorijų tvarkymas.</p><a class="ul" href="#">Plačiau</a></div>
+    </article>
+    <article class="acc__i">
+      <img src="https://bdt.lt/wp-content/uploads/2021/06/Grezino_darbai.jpg" alt="" loading="lazy">
+      <button class="acc__b" type="button" aria-expanded="false"><span class="acc__n" aria-hidden="true"></span><span class="acc__v">Gręžimo ir pjovimo darbai</span></button>
+      <div class="acc__c"><h3>Gręžimo ir pjovimo darbai</h3><p>Konstrukcijų gręžimas ir pjovimas deimantiniu grąžtu bei lynu.</p><a class="ul" href="#">Plačiau</a></div>
+    </article>
+    <article class="acc__i">
+      <img src="https://bdt.lt/wp-content/uploads/2021/06/Keliu-ir-gelezinkeliu-tiesimas.jpg" alt="" loading="lazy">
+      <button class="acc__b" type="button" aria-expanded="false"><span class="acc__n" aria-hidden="true"></span><span class="acc__v">Kelių ir aikštelių tiesimo darbai</span></button>
+      <div class="acc__c"><h3>Kelių ir aikštelių tiesimo darbai</h3><p>Kelių, aikštelių ir geležinkelio kelio tiesimas, pagrindų bei inžinerinių komunikacijų įrengimas.</p><a class="ul" href="#">Plačiau</a></div>
+    </article>
+    <article class="acc__i">
+      <img src="https://bdt.lt/wp-content/uploads/2021/06/statybiniu_medziagu_perdirbimas.jpg" alt="" loading="lazy">
+      <button class="acc__b" type="button" aria-expanded="false"><span class="acc__n" aria-hidden="true"></span><span class="acc__v">Statybinių medžiagų perdirbimas</span></button>
+      <div class="acc__c"><h3>Statybinių medžiagų perdirbimas</h3><p>Statybinių medžiagų perdirbimas mobilia įranga ir grąžinimas į rinką.</p><a class="ul" href="#">Plačiau</a></div>
+    </article>
+    <article class="acc__i">
+      <img src="https://bdt.lt/wp-content/uploads/2021/06/skalda.jpg" alt="" loading="lazy">
+      <button class="acc__b" type="button" aria-expanded="false"><span class="acc__n" aria-hidden="true"></span><span class="acc__v">Skaldų pardavimai</span></button>
+      <div class="acc__c"><h3>Skaldų pardavimai</h3><p>Įvairių frakcijų betono, betono ir plytų, akmens bei žvirgždo skalda.</p><a class="ul" href="#kainos">Kainos</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="nums frame">
+  <img class="nums__bg" src="https://bdt.lt/wp-content/uploads/2021/06/Griovimo_demontavimo_darbai-1.jpg" alt="" loading="lazy">
+  <h2 class="h2 rv">20 metų patirtis įgyvendinant sudėtingiausius projektus.</h2>
+  <div class="bento">
+    <div class="tile t-a rv"><b><span class="roll">3</span><i>mln.+</i></b><p>tonų nugriauta</p></div>
+    <div class="tile t-b rv" style="--d:.08s"><b><span class="roll">180 000</span><i>+</i></b><p>tonų perdirbta (vid. per metus)</p></div>
+    <div class="tile t-c rv" style="--d:.16s"><b><span class="roll">20</span><i>+</i></b><p>metų patirtis</p></div>
+    <div class="tile t-d rv" style="--d:.08s"><b><span class="roll">50</span><i>+</i></b><p>kvalifikuotų darbuotojų</p></div>
+    <div class="tile t-e rv" style="--d:.16s"><b><span class="roll">150 000</span><i>+</i></b><p>m³ žemės darbų (vid. per metus)</p></div>
+  </div>
+</section>
+
+<section class="proj wrap" id="projektai">
+  <h2 class="h2 rv">Projektai</h2>
+  <div class="plist" id="plist">
+    <a class="prow rv" href="#"><img class="prow__th" src="https://bdt.lt/wp-content/uploads/2021/07/1-700x394.jpeg" alt="" loading="lazy"><span class="prow__t">250 ir 150 metrų aukščio kaminų demontavimas</span><span class="prow__m">Elektrėnai, 2021</span></a>
+    <a class="prow rv" href="#"><img class="prow__th" src="https://bdt.lt/wp-content/uploads/2022/08/1-700x525.jpeg" alt="" loading="lazy"><span class="prow__t">Lietuvos banko pastatų demontavimas</span><span class="prow__m">Vilnius, 2022</span></a>
+    <a class="prow rv" href="#"><img class="prow__th" src="https://bdt.lt/wp-content/uploads/2022/08/1-700x467.jpg" alt="" loading="lazy"><span class="prow__t">Nacionalinio stadiono konstrukcijų griovimas</span><span class="prow__m">Vilnius, 2022</span></a>
+    <a class="prow rv" href="#"><img class="prow__th" src="https://bdt.lt/wp-content/uploads/2021/12/1-700x467.jpg" alt="" loading="lazy"><span class="prow__t">Paparčių viaduko demontavimas per 8 val.</span><span class="prow__m">Vievis, 2021</span></a>
+    <a class="prow rv" href="#"><img class="prow__th" src="https://bdt.lt/wp-content/uploads/2023/04/5-700x467.jpg" alt="" loading="lazy"><span class="prow__t">Tilto virš A1 magistralės demontavimas</span><span class="prow__m">Kaunas, 2023</span></a>
+    <a class="prow rv" href="#"><img class="prow__th" src="https://bdt.lt/wp-content/uploads/2022/11/1-700x700.jpeg" alt="" loading="lazy"><span class="prow__t">Tilto keitimas į pralaidą</span><span class="prow__m">Klaipėda-Pagėgiai, 2022</span></a>
+    <a class="prow rv" href="#"><img class="prow__th" src="https://bdt.lt/wp-content/uploads/2021/07/Europine_Vezia_1-700x525.jpg" alt="" loading="lazy"><span class="prow__t">Europinės vėžės tiesimas ir pagrindų įrengimas</span><span class="prow__m">Palemonas-Kaunas, 2021</span></a>
+    <a class="prow rv" href="#"><img class="prow__th" src="https://bdt.lt/wp-content/uploads/2021/07/Jucioniu_g._sklypo_darbai1-700x467.jpg" alt="" loading="lazy"><span class="prow__t">Sklypo paruošimas (186 000 m³) aikštelės statybai</span><span class="prow__m">Vilnius, 2021</span></a>
+  </div>
+  <a class="btn btn--ink rv" href="#"><span class="t" data-t="Daugiau projektų"><i>Daugiau projektų</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+  <div class="trail" id="trail" aria-hidden="true"></div>
+</section>
+
+<section class="kain wrap" id="kainos">
+  <div class="kain__h rv">
+    <span class="lbl">(BDT gamyba)</span>
+    <h2 class="h2">Produkcija ir kainos</h2>
+    <p>Kainos nurodytos už m³ be PVM. Įdiegta vidinė gamybos kontrolė pagal LST EN 13242:2003+A1:2008.</p>
+  </div>
+  <div class="kgrid">
+    <article class="kcard rv">
+      <h3>Betono skalda</h3><span>Perdirbta produkcija</span>
+      <p class="from"><small>nuo</small> 7,00 € <small>/ m³</small></p>
+      <ul>
+        <li><span>Betono skalda fr. 0-56</span><span>18,00 €<small>21,78 € su PVM</small></span></li>
+        <li><span>Betono ir plytų skalda fr. 0-56</span><span>9,00 €<small>10,89 € su PVM</small></span></li>
+        <li><span>Betoninės atsijos</span><span>7,00 €<small>8,47 € su PVM</small></span></li>
+      </ul>
+      <a class="btn btn--ink" href="#kontaktai"><span class="t" data-t="Užsakyti"><i>Užsakyti</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+    </article>
+    <article class="kcard kcard--ink rv" style="--d:.08s">
+      <h3>Akmens ir žvirgždo skalda</h3><span>Skalda ir akmenys</span>
+      <p class="from"><small>nuo</small> 8,00 € <small>/ m³</small></p>
+      <ul>
+        <li><span>Akmens skalda fr. 0-56 mm</span><span>18,00 €<small>21,78 € su PVM</small></span></li>
+        <li><span>Akmens skalda fr. 0-45 mm</span><span>19,00 €<small>22,99 € su PVM</small></span></li>
+        <li><span>Žvirgždo skalda fr. 0-16 mm</span><span>8,00 €<small>9,68 € su PVM</small></span></li>
+        <li><span>Žvirgždo skalda fr. 16-45 mm</span><span>18,00 €<small>21,78 € su PVM</small></span></li>
+        <li><span>Akmenys fr. 45-180 mm</span><span>12,00 €<small>14,52 € su PVM</small></span></li>
+      </ul>
+      <a class="btn" href="#kontaktai"><span class="t" data-t="Užsakyti"><i>Užsakyti</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+    </article>
+    <article class="kcard rv" style="--d:.16s">
+      <h3>Gruntas ir juodžemis</h3><span>Gruntas, atsijos, juodžemis</span>
+      <p class="from"><small>nuo</small> 1,00 € <small>/ m³</small></p>
+      <ul>
+        <li><span>Smėlingas gruntas</span><span>2,00 €<small>2,42 € su PVM</small></span></li>
+        <li><span>Molingas gruntas</span><span>1,00 €<small>1,21 € su PVM</small></span></li>
+        <li><span>Gruntinės atsijos</span><span>2,00 €<small>2,42 € su PVM</small></span></li>
+        <li><span>Juodžemis (sijotas) fr. 0-16 mm</span><span>15,00 €<small>18,15 € su PVM</small></span></li>
+        <li><span>Juodžemis (nesijotas) fr. 0-45</span><span>8,00 €<small>9,68 € su PVM</small></span></li>
+      </ul>
+      <a class="btn btn--ink" href="#kontaktai"><span class="t" data-t="Užsakyti"><i>Užsakyti</i></span><span class="a"><svg><use href="#arr"/></svg></span></a>
+    </article>
+  </div>
+  <div class="yard" id="aikstele">
+    <div class="rv"><h3>Aikštelė Vilniuje</h3><p>Servečės g. 7, Vilnius. Užsakytą produkciją galima atsiimti savo transportu arba užsisakyti transporto paslaugas.</p></div>
+    <div class="rv" style="--d:.08s"><h3>Aikštelė Visagine</h3><p>Elektrinės g. 11, Drūkšinių k. Betono skaldos aikštelė, kiekiai ir kaina derinami telefonu.</p></div>
+    <div class="rv" style="--d:.16s"><h3>I-V 8.00-17.00</h3><p>Būtina susiderinti telefonu iš anksto: <a class="ul" href="tel:+37061570924">+370 615 70924</a>, <a class="ul" href="mailto:info@bdtgamyba.lt">info@bdtgamyba.lt</a></p></div>
+  </div>
+</section>
+
+<section class="cl">
+  <h2 class="wrap rv">Mumis pasitiki</h2>
+  <div class="mq" aria-label="Klientų logotipai"><ul class="mq__in" id="logos1"></ul></div>
+  <div class="mq mq--rev" aria-label="Klientų logotipai"><ul class="mq__in" id="logos2"></ul></div>
+</section>
+
+<section class="cta frame" id="kontaktai">
+  <div>
+    <h2 class="rv">Turite klausimų ar norite pasitarti?</h2>
+    <a class="big ul rv" href="tel:+37061444888">+370 614 44888</a>
+    <a class="big ul rv" href="mailto:info@bdt.lt" style="margin-top:10px">info@bdt.lt</a>
+    <address class="rv">Šv. Stepono g. 39, LT-01312 Vilnius</address>
+  </div>
+  <form class="form rv" id="form" novalidate>
+    <label>Vardas<input type="text" name="vardas" autocomplete="name"></label>
+    <label>Telefonas<input type="tel" name="tel" autocomplete="tel"></label>
+    <label>El. paštas<input type="email" name="email" autocomplete="email"></label>
+    <label>Paslauga
+      <select name="paslauga"><option>Griovimo ir demontavimo darbai</option><option>Žemės darbai</option><option>Gręžimo ir pjovimo darbai</option><option>Kelių ir aikštelių tiesimo darbai</option><option>Statybinių medžiagų perdirbimas</option><option>Skaldų pardavimai</option></select>
+    </label>
+    <label class="full">Žinutė<textarea name="zinute" rows="1"></textarea></label>
+    <label class="ok"><input type="checkbox" name="sutikimas"><span>Sutinku, kad mano asmens duomenys būtų tvarkomi pagal UAB „Vilniaus BDT“ <a href="#">Privatumo politiką</a>, siekiant pateikti pasiūlymą.</span></label>
+    <button class="btn btn--light" type="submit"><span class="t" data-t="Gauti pasiūlymą"><i>Gauti pasiūlymą</i></span><span class="a"><svg><use href="#arr"/></svg></span></button>
+    <p class="full" id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="ftr frame" id="ftr">
+  <div class="ftr__top">
+    <div>
+      <svg class="ftr__logo" aria-label="BDT"><use href="#logo"/></svg>
+      <p class="ftr__say">Drąsa imtis iššūkių</p>
+    </div>
+    <div class="ftr__nav">
+      <div class="ftr__menu"><h4>Meniu</h4><ul><li><a href="#apie">Apie mus</a></li><li><a href="#paslaugos">Paslaugos</a></li><li><a href="#projektai">Projektai</a></li><li><a href="#kainos">BDT gamyba / Kainos</a></li><li><a href="#aikstele">Aikštelė</a></li><li><a href="#kontaktai">Kontaktai</a></li></ul></div>
+      <div><h4>Paslaugos</h4><ul><li><a href="#paslaugos">Griovimo ir demontavimo darbai</a></li><li><a href="#paslaugos">Žemės darbai</a></li><li><a href="#paslaugos">Gręžimo ir pjovimo darbai</a></li><li><a href="#paslaugos">Kelių ir aikštelių tiesimo darbai</a></li><li><a href="#paslaugos">Statybinių medžiagų perdirbimas</a></li><li><a href="#kainos">Skaldų pardavimai</a></li></ul></div>
+    </div>
+  </div>
+  <div class="plate">
+    <div><span>Biuras</span><p>Šv. Stepono g. 39,<br>LT-01312 Vilnius</p></div>
+    <div><span>Telefonas</span><a href="tel:+37061444888">+370 614 44888</a></div>
+    <div><span>El. paštas</span><a href="mailto:info@bdt.lt">info@bdt.lt</a></div>
+    <div><span>BDT gamyba</span><a href="tel:+37061570924">+370 615 70924</a><small>Aikštelė: Servečės g. 7, Vilnius</small></div>
+  </div>
+  <div class="ftr__b">
+    <span>© 2026 UAB „Vilniaus BDT“. Įmonės kodas 125722762, PVM kodas LT257227610</span>
+    <a href="#">Privatumo politika</a>
+    <div class="lang sp" aria-label="Kalba"><a class="on" href="#">LT</a><a href="#">EN</a><a href="#">RU</a></div>
+    <a class="totop" href="#top">Į viršų <svg aria-hidden="true"><use href="#arr"/></svg></a>
+  </div>
+</footer>
+
+<div class="pick" id="pick" role="group" aria-label="Apie mus versija"><span>Apie mus:</span><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="0">Dabartinė</button></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var hdr=$('#hdr'),burger=$('#burger'),nav=$('#nav'),h1=$('#h1'),fitEl=$('.fit'),say=$('#say'),ftr=$('#ftr');
+  var hasIO='IntersectionObserver' in window;
+
+  /* meniu */
+  function setMenu(o){hdr.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+  burger.addEventListener('click',function(){setMenu(!hdr.classList.contains('menu-open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+
+  /* antraštės būsena - stebime žymeklį puslapio viršuje, be scroll klausytojo */
+  if(hasIO)new IntersectionObserver(function(es){hdr.classList.toggle('scrolled',!es[0].isIntersecting)}).observe($('#sentinel'));
+
+  /* klientų logotipai: dvi eilės į skirtingas puses */
+  function logoRow(a,b){var h='';for(var r=0;r<4;r++)for(var i=a;i<=b;i++)h+='<li><img src="https://bdt.lt/wp-content/uploads/2021/07/logo'+i+'.jpg" alt="'+(r?'':'Klientas')+'" loading="lazy"></li>';return h}
+  $('#logos1').innerHTML=logoRow(1,6);$('#logos2').innerHTML=logoRow(7,12);
+
+  /* hero antraštė: kiekviena raidė gauna savo kritimo kelią ir slenkant po truputį byra žemyn */
+  if(!reduce){
+    var hero=$('.hero'),seed=7,tick=false;
+    var rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
+    (function split(el){[].slice.call(el.childNodes).forEach(function(n){
+      if(n.nodeType===1)return split(n);
+      if(n.nodeType!==3)return;
+      var f=document.createDocumentFragment();
+      n.textContent.split('').forEach(function(c){
+        if(c===' '){f.appendChild(document.createTextNode(' '));return}
+        var s=document.createElement('span');s.className='ch';s.textContent=c;
+        s.style.cssText='--o:'+(rnd()*.55).toFixed(2)+';--dx:'+((rnd()-.5)*.5).toFixed(2)+'em;--dy:'+(.8+rnd()*1.2).toFixed(2)+'em;--r:'+Math.round((rnd()-.5)*90)+'deg';
+        f.appendChild(s)});
+      el.replaceChild(f,n)})})(fitEl);
+    var crumble=function(){tick=false;var p=Math.max(0,Math.min(1,window.scrollY/(hero.offsetHeight*.7)));h1.style.setProperty('--p',(p*p).toFixed(3))};
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(crumble)}},{passive:true});
+    crumble();
+  }
+
+  /* hero antraštė telpa per visą plotį; poraštė atsidengia tik kai telpa į ekraną */
+  function layout(){
+    h1.style.fontSize='100px';var w=fitEl.getBoundingClientRect().width;
+    if(w)h1.style.fontSize=Math.min(100*h1.clientWidth/w,innerHeight*.3).toFixed(1)+'px';
+    ftr.classList.toggle('reveal',innerWidth>1000&&ftr.offsetHeight<=innerHeight-84);
+  }
+  window.addEventListener('resize',layout);window.addEventListener('load',layout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+  layout();
+
+  /* pristatymo sakinys: žodžiai pasirodo paeiliui, kai sakinys atsiduria ekrane */
+  var parts=[],k=0;[].forEach.call(say.childNodes,function(n){
+    if(n.nodeType===3)n.textContent.split(/\s+/).filter(Boolean).forEach(function(w){parts.push('<span class="w" style="--i:'+(k++)+'">'+w+'</span>')});
+    else if(n.nodeType===1){n.classList.add('w');n.style.setProperty('--i',k++);parts.push(n.outerHTML)}});
+  say.innerHTML=parts.join(' ');
+
+  /* paslaugos: išsiskleidžiančios juostos */
+  var items=$$('.acc__i'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function act(it){items.forEach(function(x){var on=x===it;x.classList.toggle('is-on',on);x.querySelector('.acc__b').setAttribute('aria-expanded',on)})}
+  items.forEach(function(it){var b=it.querySelector('.acc__b');
+    if(fine)it.addEventListener('mouseenter',function(){if(innerWidth>900)act(it)});
+    b.addEventListener('click',function(){act(it)});b.addEventListener('focus',function(){act(it)})});
+
+  /* skaitmenys įrieda, kai plytelė pasirodo */
+  $$('.roll').forEach(function(el){var j=0;el.innerHTML=el.textContent.split('').map(function(c){
+    return /\d/.test(c)?'<span class="dg"><span class="sz">'+c+'</span><span class="st" style="--n:'+c+';--i:'+(j++)+'">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>':'<span class="gap"></span>'}).join('')});
+
+  /* pasirodymas */
+  var rv=$$('.rv').concat([say]);
+  if(hasIO){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target)})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+    rv.forEach(function(el){io.observe(el)})}
+  else rv.forEach(function(el){el.classList.add('in')});
+
+  /* projektai: nuotrauka seka žymeklį */
+  var trail=$('#trail'),plist=$('#plist'),rows=$$('.prow');
+  if(fine&&!reduce){
+    rows.forEach(function(row,i){var im=new Image();im.src=row.querySelector('img').src;im.alt='';trail.appendChild(im);
+      row.addEventListener('mouseenter',function(){[].forEach.call(trail.children,function(c,j){c.classList.toggle('on',i===j)})})});
+    var tx=0,ty=0,cx=0,cy=0,run=false;
+    function loop(){var dx=tx-cx;cx+=dx*.14;cy+=(ty-cy)*.14;
+      trail.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0) rotate('+Math.max(-6,Math.min(6,dx*.04)).toFixed(2)+'deg)';
+      if(run)requestAnimationFrame(loop)}
+    plist.addEventListener('mousemove',function(e){tx=Math.min(e.clientX+28,innerWidth-390);ty=e.clientY-125;if(!run){run=true;cx=tx;cy=ty;trail.classList.add('on');loop()}});
+    plist.addEventListener('mouseleave',function(){run=false;trail.classList.remove('on')});
+  }
+
+  /* „Apie mus“ 3 versija: išskleidžiamos temos su keičiama nuotrauka */
+  var togs=$$('.tog__i'),media=$$('.ab3__media img');
+  togs.forEach(function(it,i){it.querySelector('.tog__b').addEventListener('click',function(){
+    var open=!it.classList.contains('open');
+    togs.forEach(function(x){x.classList.remove('open');x.querySelector('.tog__b').setAttribute('aria-expanded','false')});
+    if(open){it.classList.add('open');this.setAttribute('aria-expanded','true');media.forEach(function(im,j){im.classList.toggle('on',j===i)})}
+  })});
+
+  /* demo: „Apie mus“ versijų perjungiklis (pasirinkus versiją jis bus išimtas) */
+  var pickBtns=$$('#pick button');
+  function setApie(v,go){document.body.dataset.apie=v;pickBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
+    try{var u=new URL(location.href);u.searchParams.set('apie',v);history.replaceState(null,'',u)}catch(e){}
+    layout();if(go)$('#apie').scrollIntoView()}
+  $('#pick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setApie(b.dataset.v,true)});
+  setApie(document.body.dataset.apie);
+
+  $('#form').addEventListener('submit',function(e){e.preventDefault();$('#msg').textContent='Demo versija: forma užklausų dar nesiunčia.'});
+})();
+</script>
+</body>
+</html>
